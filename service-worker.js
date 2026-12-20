@@ -1,4 +1,4 @@
-const CACHE_NAME = "little-talk-v1";
+const CACHE_NAME = "little-talk-v2";
 const APP_FILES = [
   "./",
   "./index.html",

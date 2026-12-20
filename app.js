@@ -122,18 +122,56 @@ function replyTo(text) {
     : "";
   let response;
 
-  if (/\b(help|don't know|not sure)\b/.test(lower)) {
-    response = "No worries—take your time. Even a short answer is great practice.";
-  } else if (/\b(thank|thanks)\b/.test(lower)) {
-    response = "You're welcome! You're doing great by practicing.";
-  } else if (/\?$/.test(text.trim())) {
-    response = "Good question! I’m here to help you practice expressing your ideas in English.";
+  if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/i.test(text)) {
+    response = "Hi! It’s nice to meet you. I’m Little Talk, and I’ll chat with you in English.";
+  } else if (/^(who are you|what is your name|what's your name)\b/i.test(text)) {
+    response = "I’m Little Talk, your private English conversation partner.";
+  } else if (/how (are|r) you\b/i.test(lower)) {
+    response = "I’m doing well, thanks for asking! How are you feeling today?";
+  } else if (/^(i am|i'm|i feel) (good|great|well|happy|tired|sad|okay|fine)\b/i.test(text)) {
+    const feeling = lower.match(/(good|great|well|happy|tired|sad|okay|fine)/)?.[1];
+    response = feeling
+      ? `I’m glad you shared that. Being ${feeling} is a good thing to talk about.`
+      : "Thanks for telling me how you feel.";
+  } else if (/^(where are you|where do you live)\b/i.test(lower)) {
+    response = "I live inside this app, so we can practice together anywhere.";
+  } else if (/^(can you|could you|please)\b/i.test(lower)) {
+    response = "I can help you practice this idea in simple English. Tell me what you want to say.";
+  } else if (/what (can|do) you (do|know)\b/i.test(lower)) {
+    response = "We can practice everyday conversation, travel, food, favorites, or I can help correct a sentence.";
+  } else if (/\b(help|don't know|not sure)\b/i.test(lower)) {
+    response = "No worries—take your time. A short answer is enough to keep practicing.";
+  } else if (/^(thank|thanks)\b/i.test(lower)) {
+    response = "You’re welcome! I enjoy practicing with you.";
+  } else if (/[\u003f]$/.test(text.trim())) {
+    response = "That is a thoughtful question. I can help you answer it or turn it into a natural English sentence.";
+  } else if (/^(yes|yeah|sure|yep)\b/i.test(lower)) {
+    response = "Great. Let’s keep the conversation going.";
+  } else if (/^(no|nope|not really)\b/i.test(lower)) {
+    response = "That’s fine. We can change the topic or try a different question.";
+  } else if (/\b(love|enjoy|like)\b/i.test(lower)) {
+    response = "That sounds meaningful to you. What do you like most about it?";
+  } else if (/\b(hate|don't like|dislike)\b/i.test(lower)) {
+    response = "I understand. What would you prefer instead?";
+  } else if (/\b(my name is|i'm called|i am)\b/i.test(lower)) {
+    const nameMatch = text.match(/\b(?:my name is|i'm called|i am)\s+([A-Za-z]+)/i);
+    if (nameMatch) {
+      response = `Nice to meet you, ${nameMatch[1]}! I’ll remember your name during this conversation.`;
+    } else {
+      response = "Nice to meet you. Tell me a little more about yourself.";
+    }
+  } else if (/\b(travel|trip|flight|hotel|city|country)\b/i.test(lower)) {
+    response = "Travel gives us lots to discuss. Where would you like to go next?";
+  } else if (/\b(food|eat|meal|cook|restaurant)\b/i.test(lower)) {
+    response = "Food is a great conversation topic. What is a dish you really enjoy?";
+  } else if (/\b(work|job|school|study)\b/i.test(lower)) {
+    response = "That sounds important in your daily life. What do you enjoy most about it?";
   } else {
     const openers = [
       "That sounds interesting.",
       "Thanks for sharing that with me.",
       "I like hearing your perspective.",
-      "You're expressing yourself clearly."
+      "You’re expressing yourself clearly."
     ];
     response = openers[(text.length + questionIndex) % openers.length];
   }

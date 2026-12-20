@@ -2,7 +2,7 @@
 
 Little Talk is a small, installable iPhone web app for private English conversation practice. It runs locally in Safari, works offline after its first load, and does not send chat messages to a server.
 
-The practice buddy uses built-in conversation prompts and a small set of common English corrections. It is not a generative AI service and does not connect to HelloTalk.
+The practice buddy uses built-in conversation prompts and a small set of common English corrections. It is not a generative AI service and does not connect to HelloTalk. It can respond to greetings, feelings, names, travel, food, work, questions, and everyday conversation entirely on-device.
 
 ## Run locally
 
