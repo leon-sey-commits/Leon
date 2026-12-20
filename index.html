@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f4f0">
+    <meta name="description" content="A private, offline English conversation practice buddy.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+    <title>Little Talk — English practice</title>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">lt</div>
+          <div>
+            <p class="eyebrow">YOUR PRIVATE PRACTICE</p>
+            <h1>Little Talk</h1>
+          </div>
+        </div>
+        <span class="offline"><span></span> Offline</span>
+      </header>
+
+      <section class="intro" aria-labelledby="welcome-title">
+        <p class="eyebrow">A LITTLE PRACTICE GOES A LONG WAY</p>
+        <h2 id="welcome-title">Make yourself<br><em>understood.</em></h2>
+        <p class="intro-copy">Practice English in a judgment-free chat. Make mistakes, learn something, keep going.</p>
+      </section>
+
+      <section class="chat-card" aria-label="English practice conversation">
+        <div class="chat-heading">
+          <div class="bot-avatar" aria-hidden="true">L</div>
+          <div class="bot-details">
+            <strong>Little Talk</strong>
+            <span>English conversation buddy</span>
+          </div>
+          <span class="online-label"><span></span> here to practice</span>
+        </div>
+
+        <div class="topic-row" aria-label="Choose a conversation topic">
+          <button class="topic-chip selected" type="button" data-topic="everyday">Everyday</button>
+          <button class="topic-chip" type="button" data-topic="travel">Travel</button>
+          <button class="topic-chip" type="button" data-topic="food">Food</button>
+          <button class="topic-chip" type="button" data-topic="favorites">Favorites</button>
+        </div>
+
+        <div id="conversation" class="conversation" aria-live="polite" aria-relevant="additions">
+          <div class="message bot-message">
+            <div class="message-avatar" aria-hidden="true">L</div>
+            <div class="message-content">
+              <p>Hi! I'm glad you're here. Let's practice English together.</p>
+              <p class="prompt">How has your day been so far?</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="message-form" class="composer">
+          <label class="sr-only" for="message-input">Write your answer in English</label>
+          <input id="message-input" name="message" type="text" maxlength="500" placeholder="Write something in English…" autocomplete="off" required>
+          <button class="send-button" type="submit" aria-label="Send message">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12 20 4l-4.8 16-3.1-6.1L4.5 12Zm7.6 1.9L20 4"/></svg>
+          </button>
+        </form>
+        <p class="privacy-note"><span aria-hidden="true">✦</span> Your conversation stays on this device.</p>
+      </section>
+
+      <footer>Small steps. Real progress.</footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
